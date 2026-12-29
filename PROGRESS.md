@@ -13,7 +13,7 @@ Replace `apps/api` (NestJS) with `apps/api-py` (FastAPI). Same 39 endpoints, sam
 | 1. Python API and its tests | Done |
 | 2. Old and new API side by side | Done. They match, apart from the known differences in DEVELOPMENT_LOG.md |
 | 3. Website with the new API, browser tests, demo check | Passed on Linux, and on Windows 11 on 29 December |
-| 4. API on a free host, from the private GitHub repository (the owner agreed) | **Started.** Trying Railway first. Vercel is ready too, tested on this computer with its own installer and runtime, but its sign-in asks for a phone number. Render was dropped because its free plan asks for a card |
+| 4. API on a free host, from the private GitHub repository (the owner agreed) | **Started.** The API runs on Railway's trial (US West) and reaches the database, but the website is not switched: Hostinger and Railway hold different values of `API_SHARED_SECRET`, so the API refused the website with 403. The live site is back on the Node.js version. Next: make both values the same, then deploy again. The trial ends about 28 January 2027; choose the Free plan then. Vercel is ready too, tested on this computer with its own installer and runtime, but its sign-in asks for a phone number. Render was dropped because its free plan asks for a card |
 | 5. Test the API there, then the owner's yes | Not started |
 | 6. Hostinger: confirm Roll back is available, upload, check the live site | Not started |
 | 7. Remove `apps/api` after the owner says the live site is fine | Not started |
