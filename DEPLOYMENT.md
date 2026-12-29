@@ -1,6 +1,6 @@
 # Deployment
 
-The private demo was uploaded to `app.dezignexperts.com` (Hostinger) on 26 December 2026. That version ran the earlier Node.js API. The full site has not been deployed. The two Dockerfiles, `compose.yaml` and CI workflow were written without Docker or GitHub available, so **run them once before relying on them**.
+The private demo was uploaded to `app.dezignexperts.com` (Hostinger) on 26 December 2026. Since 29 December 2026 it has used the Python API, which runs on Railway. The full site has not been deployed. Railway builds `Dockerfile.api`, and CI runs on GitHub. The website's `Dockerfile` and `compose.yaml` were written without Docker available, so **run them once before relying on them**.
 
 ## Needed from the client
 
