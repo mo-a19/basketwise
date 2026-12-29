@@ -111,7 +111,10 @@ def _convert(name: str, kind: type, raw: str):
     if name in _ADDRESSES and not (urlsplit(raw).scheme and urlsplit(raw).netloc):
         raise ValueError("must be a full address")
     # A browser sends the address without a slash at the end, and the origin check compares the two.
-    return trim(raw) if name == "ANTHROPIC_API_KEY" else raw.rstrip("/") if name == "WEB_ORIGIN" else raw
+    if name == "WEB_ORIGIN":
+        return raw.rstrip("/")
+    # A pasted secret can end in a space or a line break. HTTP drops those from a header, so the two would never match.
+    return trim(raw) if name in ("ANTHROPIC_API_KEY", "API_SHARED_SECRET") else raw
 
 
 def _rules(env: Env):

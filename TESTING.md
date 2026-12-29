@@ -3,7 +3,7 @@
 | Suite | Command | Covers |
 |---|---|---|
 | Core, 55 tests | `npm run test:core` | Sizes, barcodes, matching, offers, optimiser. 400 random baskets are checked against a brute-force answer |
-| Python API, 143 tests | `npm run test:api-py` | Everything in the next row, the core logic, security, and the same answers as the TypeScript core |
+| Python API, 144 tests | `npm run test:api-py` | Everything in the next row, the core logic, security, and the same answers as the TypeScript core |
 | Private demo | `npm run build:demo` then `npm run test:demo` | `demo-server.mjs` with an API that falls asleep: password, secret, visitor address, waiting page, sign-in while asleep. Includes `demo-check.mjs` |
 | Earlier API, 60 tests | `npm run test:api` | Accounts, permissions, price updates, matching, lists, comparison, extension, admin, AI list with stand-in replies, files from the Python cleaner |
 | Extension, 6 tests | `npm run test:extension` | Steps, link safety, private pages |

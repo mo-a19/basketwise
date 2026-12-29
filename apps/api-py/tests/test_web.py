@@ -22,6 +22,12 @@ def test_only_answers_the_website(guarded):
     assert guarded.client({SECRET_HEADER: SECRET}).get("/catalogue").status == 200
 
 
+def test_a_secret_pasted_with_a_line_break_still_works(start_shared):
+    api = start_shared([FakeStore("tesco")], API_SHARED_SECRET=f" {SECRET}\r\n")
+    assert api.client({SECRET_HEADER: SECRET}).get("/catalogue").status == 200
+    assert api.client({SECRET_HEADER: "wrong"}).get("/catalogue").status == 403
+
+
 def test_health_check_is_open_and_says_nothing_private(guarded):
     r = guarded.client().get("/health")
     assert (r.status, r.body) == (200, {"status": "ok"})
