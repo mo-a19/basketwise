@@ -10,12 +10,10 @@ import uvicorn
 
 from .app import create_app, create_services
 from .db import connect
-from .demo import PriceKeeper, seed
+from .demo import REFRESH, PriceKeeper, seed
 from .env import load_env, read_env_file
 
 log = logging.getLogger("basketwise")
-# Prices count as out of date after two days, so the demo refreshes them well before that.
-_DEMO_REFRESH = timedelta(hours=12)
 
 
 def main(command: str = "serve") -> None:
@@ -39,7 +37,7 @@ def main(command: str = "serve") -> None:
 
         if env.CATALOGUE_SOURCE == "demo":
             log.warning("Using DEMO DATA. All prices are invented.")
-        every = _DEMO_REFRESH if env.DEMO_MODE else timedelta(minutes=env.SYNC_INTERVAL_MINUTES) or None
+        every = REFRESH if env.DEMO_MODE else timedelta(minutes=env.SYNC_INTERVAL_MINUTES) or None
         keeper = PriceKeeper(services, every)
         if env.DEMO_MODE:
             keeper.catch_up()

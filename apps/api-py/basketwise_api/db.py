@@ -126,10 +126,9 @@ _BROKEN = (pg8000.native.InterfaceError, OSError)
 class Database:
     """A small pool. Connections that the database closed while the API was quiet are replaced."""
 
-    _CHECK_AFTER = 20
-
-    def __init__(self, url: str, use_ssl: bool = False, size: int = 5):
+    def __init__(self, url: str, use_ssl: bool = False, size: int = 5, check_after: float = 20):
         self._settings = connection_settings(url, use_ssl)
+        self._check_after = check_after
         self._free: list[tuple[float, pg8000.native.Connection]] = []
         self._turns = threading.BoundedSemaphore(size)
         self._lock = threading.Lock()
@@ -197,7 +196,7 @@ class Database:
                 since, connection = self._free.pop() if self._free else (0.0, None)
             if connection is None:
                 break
-            if time.monotonic() - since < self._CHECK_AFTER:
+            if time.monotonic() - since < self._check_after:
                 return connection
             try:
                 connection.run("select 1")
@@ -273,10 +272,10 @@ def migrate(db: Database) -> None:
             log.info("Database updated: %s", entry["tag"])
 
 
-def connect(url: str, use_ssl: bool, size: int, patience: float = 60) -> Database:
+def connect(url: str, use_ssl: bool, size: int, patience: float = 60, check_after: float = 20) -> Database:
     """Opens the database and brings it up to date. Free databases may need a moment to wake up."""
     # The development database handles one connection's transaction at a time.
-    db = Database(url, use_ssl, size) if url else Database(DEVELOPMENT_URL, size=1)
+    db = Database(url, use_ssl, size, check_after) if url else Database(DEVELOPMENT_URL, size=1)
     give_up = time.monotonic() + patience
     while True:
         try:

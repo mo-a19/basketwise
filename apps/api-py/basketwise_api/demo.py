@@ -9,6 +9,8 @@ from .js import now
 
 log = logging.getLogger("basketwise.demo")
 EMAIL = "demo@example.com"
+# Prices count as out of date after two days, so the demo refreshes them well before that.
+REFRESH = timedelta(hours=12)
 _SAMPLE = ["semi skimmed", "heinz baked beans", "lurpak", "fusilli", "colgate"]
 
 
@@ -45,10 +47,10 @@ class PriceKeeper:
     def stop(self) -> None:
         self._stop.set()
 
-    def catch_up(self) -> None:
-        """Updates prices now if they are missing or out of date, so that no visitor sees old ones."""
+    def catch_up(self, limit: timedelta | None = None) -> None:
+        """Updates prices now if they are missing or older than `limit`. Without a limit, if they count as out of date."""
         age = self._age()
-        if age is None or age >= timedelta(hours=self._services.env.PRICE_STALE_HOURS):
+        if age is None or age >= (limit or timedelta(hours=self._services.env.PRICE_STALE_HOURS)):
             self._update()
 
     def _age(self) -> timedelta | None:

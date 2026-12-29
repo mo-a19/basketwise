@@ -1,0 +1,11 @@
+# Builds the Python API:
+#   docker build -f Dockerfile.api -t basketwise-api .
+FROM python:3.13-slim
+WORKDIR /app
+COPY services/pricefeed services/pricefeed
+COPY apps/api-py apps/api-py
+RUN pip install --no-cache-dir -r apps/api-py/requirements.txt -e "apps/api-py[ai]" && useradd --create-home api
+ENV NODE_ENV=production HOST=0.0.0.0 PYTHONUNBUFFERED=1
+USER api
+EXPOSE 4000
+CMD ["python", "-m", "basketwise_api"]

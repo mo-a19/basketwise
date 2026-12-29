@@ -71,7 +71,7 @@ def test_an_unexpected_failure_tells_the_visitor_nothing(api, monkeypatch):
 
 def test_reconnects_after_the_database_drops_the_connection(api):
     # What a free database does when nobody has used it for a while.
-    api.db._CHECK_AFTER = 0
+    api.db._check_after = 0
     assert api.db.value("select 1") == 1
     api.db._free[0][1]._usock.close()
     assert api.db.value("select 1") == 1

@@ -19,6 +19,13 @@ dependencies = [
 ai = ["anthropic>=2.25,<3"]
 test = ["pytest>=9,<10", "httpx>=0.29,<1"]
 
+[tool.uv.sources]
+# Vercel installs with uv, which reads this file. pip finds the folder through requirements.txt.
+basketwise-pricefeed = { path = "../../services/pricefeed" }
+
+[tool.vercel]
+entrypoint = "basketwise_api.vercel:app"
+
 [tool.setuptools]
 packages = ["basketwise_api", "basketwise_api.core", "basketwise_api.routes"]
 
