@@ -1,0 +1,8 @@
+﻿shop,line,id,row,problem
+tesco,15,T1014,kept,barcode 5.00012E+12 was rounded by a spreadsheet
+tesco,21,T1006,kept,"the same id appears twice, so the newer price was kept"
+tesco,22,T1020,dropped,price is empty
+tesco,23,T1021,kept,offer 'Extra points' was not understood
+sainsburys,17,7816,kept,barcode 5000000001126 fails its check digit
+sainsburys,21,7820,dropped,price '-1' is out of range
+sainsburys,22,7821,kept,no pack size in the name

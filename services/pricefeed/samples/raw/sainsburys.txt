@@ -1,0 +1,22 @@
+product_no;description;manufacturer;barcode;price_p;section;availability;offer_text;last_seen
+7801;Sainsbury's British Semi Skimmed Milk 2.272L;Sainsbury's;;165;DAIRY;in stock;;27/12/2026 05:45
+7802;Lurpak Spreadable Slightly Salted 500g;Lurpak;5000000001019;500;DAIRY;in stock;;27/12/2026 05:45
+7803;CATHEDRAL CITY MATURE CHEDD 350G;CATHEDRAL CITY;;400;DAIRY;in stock;Nectar Price £3.00;27/12/2026 05:45
+7804;Warburtons Toastie Thick White Sliced Bread 800g;Warburtons;;140;BREAD;in stock;;27/12/2026 05:45
+7805;Hovis Medium Wmeal Bread 800g;Hovis;;135;BREAD;in stock;;27/12/2026 05:45
+7806;Sainsbury's Bananas x5;Sainsbury's;;85;FRUIT AND VEG;in stock;;27/12/2026 05:45
+7807;Sainsbury's British Chicken Breast Fillets 650g;Sainsbury's;;499;MEAT;in stock;;27/12/2026 05:45
+7808;Heinz Baked Beans in Tomato Sauce 4 x 415g;Heinz;;430;GROCERY;in stock;;27/12/2026 05:45
+7809;Heinz Baked Beans in Tomato Sauce 415g;Heinz;5000000001064;130;GROCERY;in stock;;27/12/2026 05:45
+7810;Sainsbury's Penne Pasta 500g;Sainsbury's;;75;GROCERY;in stock;;27/12/2026 05:45
+7811;Kellogg’s Corn Flakes 500g;Kellogg’s;'5000000001071;250;GROCERY;in stock;2 for £4;27/12/2026 05:45
+7812;Yorkshire Tea Tea Bags 160 Pack;Yorkshire Tea;;550;DRINKS;in stock;;27/12/2026 05:45
+7813;Coca-Cola Zero Sugar 2 Litre;Coca-Cola;5000000001095;210;DRINKS;in stock;;27/12/2026 05:45
+7814;Cadbury Dairy Milk Chocolate Bar 180g;Cadbury;5000000001101;225;SWEETS;in stock;;27/12/2026 05:45
+7815;Andrex Classic Clean Toilet Tissue 9 Rolls;Andrex;5000000001118;650;CLEANING;in stock;;27/12/2026 05:45
+7816;Fairy Original Washing Up Liquid 654ml;Fairy;5000000001126;260;CLEANING;in stock;;27/12/2026 05:45
+7817;Birds Eye Garden Peas 800g;Birds Eye;5000000001132;290;FROZEN;in stock;Buy one get one free;27/12/2026 05:45
+7818;Sainsbury's Mature Cheddar Cheese 400g;Sainsbury's;;365;DAIRY;in stock;;27/12/2026 05:45
+7819;Sainsbury's Whole Milk 2.272L;Sainsbury's;;170;DAIRY;in stock;;27/12/2026 05:45
+7820;Heinz Tomato Ketchup 460g;Heinz;;-1;GROCERY;in stock;;27/12/2026 05:45
+7821;Weetabix Cereal;Weetabix;;335;GROCERY;in stock;;27/12/2026 05:45

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basketwise-api"
+version = "1.0.0"
+description = "The Basketwise API: accounts, catalogue, price updates, lists and the basket comparison."
+requires-python = ">=3.11"
+dependencies = [
+  "basketwise-pricefeed",
+  "fastapi>=0.170,<1",
+  "pg8000>=1.31.8,<2",
+  "uvicorn>=0.58,<1",
+]
+
+[project.optional-dependencies]
+# Only needed for the AI shopping list, which is hidden without a key.
+ai = ["anthropic>=2.25,<3"]
+test = ["pytest>=9,<10", "httpx>=0.29,<1"]
+
+[tool.setuptools]
+packages = ["basketwise_api", "basketwise_api.core", "basketwise_api.routes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

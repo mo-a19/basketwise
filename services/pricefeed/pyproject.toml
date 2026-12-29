@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basketwise-pricefeed"
+version = "1.0.0"
+description = "Cleans supermarket price files and matches the same product across shops."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pricefeed = "pricefeed.cli:main"
+
+[tool.setuptools]
+packages = ["pricefeed"]

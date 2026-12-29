@@ -1,0 +1,41 @@
+{
+  "name": "basketwise",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "node scripts/python.mjs -m basketwise_api",
+    "dev:web": "npm run dev -w @basketwise/web",
+    "build": "npm run build -w @basketwise/api && npm run build -w @basketwise/web && npm run build -w @basketwise/extension",
+    "build:demo": "npm run build -w @basketwise/web -- --webpack",
+    "dev:db": "node scripts/dev-db.mjs",
+    "try:demo": "node scripts/try-demo.mjs",
+    "start:demo": "node demo-server.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:core": "vitest run --project core",
+    "test:api": "vitest run --project api",
+    "test:extension": "vitest run --project extension",
+    "test:python": "python -m unittest discover -s services/pricefeed -t services/pricefeed",
+    "test:api-py": "node scripts/python.mjs -m pytest",
+    "test:e2e": "node e2e/run.mjs",
+    "test:demo": "node e2e/demo.mjs",
+    "db:generate": "npm run db:generate -w @basketwise/api"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

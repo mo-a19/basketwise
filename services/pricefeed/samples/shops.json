@@ -1,0 +1,71 @@
+{
+  "shops": {
+    "tesco": {
+      "file": "raw/tesco.csv",
+      "price_unit": "pounds",
+      "own_brands": [
+        "Tesco"
+      ],
+      "known_brands": [
+        "Kellogg's"
+      ],
+      "columns": {
+        "id": "SKU",
+        "name": "Title",
+        "brand": "Brand",
+        "barcode": "EAN",
+        "price": "Price",
+        "category": "Dept",
+        "stock": "InStock",
+        "offer": "Promo",
+        "checked_at": "Checked"
+      },
+      "categories": {
+        "Fresh Dairy": "dairy-eggs",
+        "Bakery": "bakery",
+        "Fresh Produce": "fruit-vegetables",
+        "Meat & Poultry": "meat-fish",
+        "Tins & Packets": "food-cupboard",
+        "Drinks": "drinks",
+        "Treats": "snacks-treats",
+        "Household": "household",
+        "Freezer": "frozen"
+      }
+    },
+    "sainsburys": {
+      "file": "raw/sainsburys.txt",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "price_unit": "pence",
+      "date_format": "%d/%m/%Y %H:%M",
+      "own_brands": [
+        "Sainsbury's"
+      ],
+      "known_brands": [
+        "Kellogg's"
+      ],
+      "columns": {
+        "id": "product_no",
+        "name": "description",
+        "brand": "manufacturer",
+        "barcode": "barcode",
+        "price": "price_p",
+        "category": "section",
+        "stock": "availability",
+        "offer": "offer_text",
+        "checked_at": "last_seen"
+      },
+      "categories": {
+        "DAIRY": "dairy-eggs",
+        "BREAD": "bakery",
+        "FRUIT AND VEG": "fruit-vegetables",
+        "MEAT": "meat-fish",
+        "GROCERY": "food-cupboard",
+        "DRINKS": "drinks",
+        "SWEETS": "snacks-treats",
+        "CLEANING": "household",
+        "FROZEN": "frozen"
+      }
+    }
+  }
+}

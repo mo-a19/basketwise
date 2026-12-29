@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+/* The palette and shapes come from the shelf-edge label: white card, black
+   print, a yellow flash for the best price, and beetroot for actions. */
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+  --color-paper: #f4f5f2;
+  --color-card: #ffffff;
+  --color-ink: #1e211f;
+  --color-muted: #5c635e;
+  --color-line: #d9ddd7;
+  --color-beet: #86184a;
+  --color-beet-dark: #67103a;
+  --color-beet-soft: #f8e9f0;
+  --color-flash: #ffd640;
+  --color-good: #17653c;
+  --color-good-soft: #e4f2e9;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fdf0dc;
+  --color-bad: #a3221b;
+  --color-bad-soft: #fbe9e7;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    /* Lets a section run the full width of the window without a sideways scrollbar. */
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.4rem);
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 650;
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-beet);
+    outline-offset: 2px;
+  }
+  button,
+  select,
+  [type='checkbox'],
+  [type='radio'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  [type='checkbox'],
+  [type='radio'] {
+    accent-color: var(--color-beet);
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[0.95rem] font-semibold whitespace-nowrap transition-colors disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply bg-beet text-white hover:bg-beet-dark;
+  }
+  .btn-quiet {
+    @apply border border-line bg-card text-ink hover:border-ink;
+  }
+  .btn-text {
+    @apply px-2 text-beet underline-offset-4 hover:underline;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-[#a9b0a8] bg-card px-3 text-base placeholder:text-muted;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-card;
+  }
+  /* A row of choices where one is on, such as the sort order. */
+  .segments {
+    @apply flex max-w-full overflow-x-auto rounded-md bg-line/60 p-1;
+  }
+  .segments a {
+    @apply inline-flex min-h-10 items-center rounded px-3 text-[0.95rem] whitespace-nowrap text-muted hover:text-ink;
+  }
+  .segments a[aria-current] {
+    @apply bg-card font-semibold text-ink shadow-sm;
+  }
+  .bleed {
+    margin-inline: calc(50% - 50vw);
+  }
+  /* A till receipt: straight sides and a torn bottom edge. */
+  .receipt {
+    --tooth: 0.7rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  }
+  .link {
+    @apply font-medium text-beet underline underline-offset-4 hover:text-beet-dark;
+  }
+  .price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  /* The display face fills in at small sizes, where a pound sign looks struck out. */
+  .table .price {
+    font-family: var(--font-sans);
+  }
+  .flash {
+    @apply bg-flash px-1.5;
+    box-decoration-break: clone;
+  }
+  .table {
+    @apply w-full text-left text-[0.95rem];
+  }
+  .table th {
+    @apply border-b border-ink px-3 py-2 text-sm font-semibold whitespace-nowrap;
+  }
+  .table th[scope='row'] {
+    @apply border-line;
+  }
+  .table td {
+    @apply border-b border-line px-3 py-3 align-top;
+  }
+  /* Information and policy pages. */
+  .prose {
+    @apply max-w-[42rem];
+  }
+  .prose h2 {
+    @apply mt-9 mb-2;
+  }
+  .prose h3 {
+    @apply mt-5 mb-1;
+  }
+  .prose h2 ~ p,
+  .prose h2 ~ ul,
+  .prose h2 ~ ol {
+    @apply mt-3;
+  }
+  .prose ul,
+  .prose ol {
+    @apply grid gap-1.5 pl-5;
+  }
+  .prose ul {
+    @apply list-disc;
+  }
+  .prose ol {
+    @apply list-decimal;
+  }
+  .prose a:not(.btn) {
+    @apply font-medium text-beet underline underline-offset-4 hover:text-beet-dark;
+  }
+  /* On a phone each row becomes a block, with its headings beside the text. */
+  @media (width < 40rem) {
+    .table-stack thead {
+      @apply sr-only;
+    }
+    .table-stack tr {
+      @apply block border-b border-line py-3;
+    }
+    .table-stack td {
+      @apply grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-0 px-0 py-1;
+    }
+    .table-stack td::before {
+      content: attr(data-label);
+      @apply font-semibold;
+    }
+  }
+}

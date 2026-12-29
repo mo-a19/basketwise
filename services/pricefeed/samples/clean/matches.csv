@@ -1,0 +1,20 @@
+﻿decision,kind,score,reason,shop_a,id_a,name_a,shop_b,id_b,name_b
+accept,barcode,1.0,same barcode,tesco,T1002,Lurpak Slightly Salted Spreadable 500g,sainsburys,7802,Lurpak Spreadable Slightly Salted 500g
+accept,barcode,1.0,same barcode,tesco,T1009,Heinz Baked Beans in Tomato Sauce 415g,sainsburys,7809,Heinz Baked Beans in Tomato Sauce 415g
+accept,barcode,1.0,same barcode,tesco,T1011,Kellogg's Corn Flakes 500g,sainsburys,7811,Kellogg's Corn Flakes 500g
+accept,barcode,1.0,same barcode,tesco,T1013,Coca-Cola Zero Sugar 2L,sainsburys,7813,Coca-Cola Zero Sugar 2L
+accept,barcode,1.0,same barcode,tesco,T1015,Andrex Classic Clean Toilet Tissue 9 Rolls,sainsburys,7815,Andrex Classic Clean Toilet Tissue 9 Rolls
+accept,barcode,1.0,same barcode,tesco,T1017,Birds Eye Garden Peas 800g,sainsburys,7817,Birds Eye Garden Peas 800g
+accept,own_label,1.0,"same brand, size and name",tesco,T1001,Tesco British Semi Skimmed Milk 2.272L,sainsburys,7801,Sainsbury's British Semi Skimmed Milk 2.272L
+accept,brand,1.0,"same brand, size and name",tesco,T1003,Cathedral City Mature Cheddar 350g,sainsburys,7803,Cathedral City Mature Cheddar 350g
+accept,brand,1.0,"same brand, size and name",tesco,T1004,Warburtons Toastie Thick Sliced White Bread 800g,sainsburys,7804,Warburtons Toastie Thick White Sliced Bread 800g
+accept,brand,1.0,"same brand, size and name",tesco,T1005,Hovis Wholemeal Medium Bread 800g,sainsburys,7805,Hovis Medium Wholemeal Bread 800g
+accept,own_label,1.0,"same brand, size and name",tesco,T1006,Tesco Bananas 5 Pack,sainsburys,7806,Sainsbury's Bananas 5 Pack
+accept,own_label,1.0,"same brand, size and name",tesco,T1007,Tesco Chicken Breast Fillets 650g,sainsburys,7807,Sainsbury's British Chicken Breast Fillets 650g
+accept,own_label,1.0,"same brand, size and name",tesco,T1010,Tesco Penne Pasta 500g,sainsburys,7810,Sainsbury's Penne Pasta 500g
+accept,brand,1.0,"same brand, size and name",tesco,T1012,Yorkshire Tea Tea Bags 160 Pack,sainsburys,7812,Yorkshire Tea Tea Bags 160 Pack
+accept,brand,1.0,"same brand, size and name",tesco,T1014,Cadbury Dairy Milk Chocolate Bar 180g,sainsburys,7814,Cadbury Dairy Milk Chocolate Bar 180g
+accept,brand,1.0,"same brand, size and name",tesco,T1016,Fairy Original Washing Up Liquid 654ml,sainsburys,7816,Fairy Original Washing Up Liquid 654ml
+accept,own_label,1.0,"same brand, size and name",tesco,T1018,Tesco Mature Cheddar Cheese 400g,sainsburys,7818,Sainsbury's Mature Cheddar Cheese 400g
+accept,brand,0.857,"same brand, size and name",tesco,T1008,Heinz Beans in Tomato Sauce 4 x 415g,sainsburys,7808,Heinz Baked Beans in Tomato Sauce 4 x 415g
+review,brand,1.0,pack size unknown,tesco,T1021,Weetabix Cereal 24 Pack,sainsburys,7821,Weetabix Cereal

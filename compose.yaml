@@ -1,0 +1,31 @@
+# A local trial of the whole system on PostgreSQL, with DEMO prices.
+# Not for production. Start with:  POSTGRES_PASSWORD=choose-one docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: basketwise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  api:
+    build: { context: ., target: api }
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/basketwise
+      CATALOGUE_SOURCE: demo
+      WEB_ORIGIN: http://localhost:3000
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      # Read confirmation emails with: docker compose exec api sh -c 'cat /tmp/outbox/*'
+      MAIL_OUTBOX_DIR: /tmp/outbox
+    depends_on:
+      db: { condition: service_healthy }
+  web:
+    build: { context: ., target: web, args: { API_ORIGIN: "http://api:4000" } }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+volumes:
+  db:
